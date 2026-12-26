@@ -24,7 +24,6 @@ import GroupInfo from "./pages/GroupInfo";
 import GroupMembersList from "./pages/GroupMembersList";
 import EditGroupe from "./pages/EditGroup";
 import Alertes from "./pages/Alertes";
-// import Appels from './pages/Appels'
 import Others from "./pages/Others";
 import Tickets from "./pages/Tickets";
 import Ticket from "./pages/TicketPage";
