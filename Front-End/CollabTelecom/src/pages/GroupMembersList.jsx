@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import Header from "../components/GroupMembersList/Header";
 import MembersList from "../components/GroupMembersList/MembersList";
@@ -15,7 +16,7 @@ const GroupMembersList = () => {
     setGroupName(groupNameParam);
     axios
       .get(
-        `https://auth-ivbz.onrender.com/publicGroup?groupName=${groupNameParam}`,
+        `${API_URL}/publicGroup?groupName=${groupNameParam}`,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         }

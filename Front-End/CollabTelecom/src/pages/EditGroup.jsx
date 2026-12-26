@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState } from "react";
 import Header from "../components/Header";
 import axios from "axios";
@@ -22,7 +23,7 @@ const EditGroupe = () => {
     const groupName = searchParams.get("groupName");
     axios
       .patch(
-        "https://auth-ivbz.onrender.com/publicGroup/editGroup",
+        `${API_URL}/publicGroup/editGroup`,
         {
           groupName,
           newName: newname,

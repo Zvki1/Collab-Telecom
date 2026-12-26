@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -63,7 +64,7 @@ const EditProfile = () => {
         password: password,
       };
       const response = await axios.patch(
-        "https://auth-ivbz.onrender.com/profile/update",
+        `${API_URL}/profile/update`,
         user,
         {
           headers: {

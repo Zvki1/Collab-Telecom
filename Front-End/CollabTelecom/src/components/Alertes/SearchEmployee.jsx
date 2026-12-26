@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 
 import axios from "axios";
@@ -17,7 +18,7 @@ const SearchEmployee = ({
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        `https://auth-ivbz.onrender.com/searchUsers?searchTerm=${term}`,
+        `${API_URL}/searchUsers?searchTerm=${term}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setSearchResults(response.data.users);

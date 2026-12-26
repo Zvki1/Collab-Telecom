@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import axios from "axios";
 import { ChevronLeft } from "lucide-react";
@@ -10,7 +11,7 @@ const Header = ({ isButtonDisabled, nameOfGroup, membersToAdd }) => {
   const handleClick = () => {
     axios
       .post(
-        "https://auth-ivbz.onrender.com/publicGroup",
+        `${API_URL}/publicGroup`,
         { name: nameOfGroup, members: membersToAdd.map((member) => member.id) },
         {
           headers: {

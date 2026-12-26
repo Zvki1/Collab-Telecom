@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import TicketHeader from "../components/Ticket/TicketHeader";
@@ -16,7 +17,7 @@ const Ticket = () => {
     const ticketId = window.location.search.split("=")[1];
     setIsFetchingTicket(true);
     axios
-      .get(`https://auth-ivbz.onrender.com/ticket?id=${ticketId}`, {
+      .get(`${API_URL}/ticket?id=${ticketId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       })
       .then((res) => {

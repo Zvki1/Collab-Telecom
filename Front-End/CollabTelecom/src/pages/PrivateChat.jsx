@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 /* eslint-disable react/prop-types */
 import axios from "axios";
 import Header from "../components/PrivateChat/Header";
@@ -47,7 +48,7 @@ const PrivateChat = () => {
     console.log(id);
     setreceiverId(id);
     axios
-      .get(`https://auth-ivbz.onrender.com/PrivateChat?freindId=${id}`, {
+      .get(`${API_URL}/PrivateChat?freindId=${id}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       })
       .then((response) => {

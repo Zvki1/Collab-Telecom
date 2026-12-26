@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 import { useState } from "react";
 import axios from "axios";
 import Avatar from "react-avatar";
@@ -8,7 +9,7 @@ const searchAmis = () => {
   const handleSearch = async (term) => {
     try {
       const response = await axios.get(
-        `https://auth-ivbz.onrender.com/addFreind?searchTerm=${term}`
+        `${API_URL}/addFreind?searchTerm=${term}`
       );
       setSearchResults(response.data.users);
       console.log("Search results:", searchResults);

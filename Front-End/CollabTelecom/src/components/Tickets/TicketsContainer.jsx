@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import Ticket from "./Ticket";
@@ -10,7 +11,7 @@ const TicketsContainer = () => {
   useEffect(() => {
     setIsGettingTickets(true);
     axios
-      .get("https://auth-ivbz.onrender.com/tickets", {
+      .get(`${API_URL}/tickets`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },

@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 /* eslint-disable no-unused-vars */
 import { useState, useEffect } from "react";
 import axios from "axios";
@@ -35,7 +36,7 @@ function Login() {
     if (Object.keys(errors).length > 0) return;
     try {
       const response = await axios.post(
-        "https://auth-ivbz.onrender.com/login",
+        `${API_URL}/login`,
         { email, password }
       );
       const token = response.data.token;

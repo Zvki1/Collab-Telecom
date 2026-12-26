@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import GeneralHeader from "../components/GeneralChat/GeneralHeader";
 import GeneralInput from "../components/GeneralChat/GeneralInput";
 import Message from "../components/PrivateChat/Message";
@@ -48,7 +49,7 @@ const GeneralChat = () => {
 
     axios
       .get(
-        `https://auth-ivbz.onrender.com/GeneralChat?groupName=${groupNameParam}`,
+        `${API_URL}/GeneralChat?groupName=${groupNameParam}`,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         }

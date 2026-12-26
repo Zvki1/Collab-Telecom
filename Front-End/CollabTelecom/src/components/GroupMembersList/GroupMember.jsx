@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import Avatar from "react-avatar";
 import { Phone, MessageCircle, Trash } from "lucide-react";
@@ -14,7 +15,7 @@ const GroupMember = ({ member, groupName, isAdmin }) => {
 
     axios
       .patch(
-        `https://auth-ivbz.onrender.com/publicGroup/groupMembers`,
+        `${API_URL}/publicGroup/groupMembers`,
         {
           groupName: groupName,
           memberId: member._id,

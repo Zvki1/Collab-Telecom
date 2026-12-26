@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import ContactsToAdd from "../components/NewGroup/ContactsToAdd";
 import Header from "../components/NewGroup/Header";
@@ -19,7 +20,7 @@ const NewGroup = () => {
   useEffect(() => {
     axios
       .get(
-        `https://auth-ivbz.onrender.com/searchUsers?searchTerm=${searchTerm}`,
+        `${API_URL}/searchUsers?searchTerm=${searchTerm}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

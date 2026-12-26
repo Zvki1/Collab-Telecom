@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import Navbar from "../components/Navbar";
 import { SquarePen, SlidersHorizontal, DoorOpen, User } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -25,7 +26,7 @@ const Profile = () => {
       // Envoyer une requête GET vers l'endpoint /profile pour récupérer le profil de l'utilisateur
       const token = localStorage.getItem("token");
       axios
-        .get("https://auth-ivbz.onrender.com/profile", {
+        .get(`${API_URL}/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

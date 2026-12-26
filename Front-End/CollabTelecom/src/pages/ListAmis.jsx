@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import Header from "../components/ListAmis/Header";
 import SearchChat from "../components/MessagesList/SearchChat";
 import Avatar from "react-avatar";
@@ -14,7 +15,7 @@ const ListAmis = () => {
     const token = localStorage.getItem("token");
     axios
       .patch(
-        "https://auth-ivbz.onrender.com/freindList",
+        `${API_URL}/freindList`,
         { userId: id },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -42,7 +43,7 @@ const ListAmis = () => {
   const getFriends = () => {
     const token = localStorage.getItem("token");
     axios
-      .get("https://auth-ivbz.onrender.com/freindList", {
+      .get(`${API_URL}/freindList`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((response) => {

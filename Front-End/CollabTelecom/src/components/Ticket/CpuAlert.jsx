@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import axios from "axios";
 import { History, File } from "lucide-react";
@@ -13,7 +14,7 @@ const CpuAlert = ({ remarques, state }) => {
             <button
               onClick={() =>
                 window.open(
-                  `https://auth-ivbz.onrender.com/files/${remarque.path}`
+                  `${API_URL}/files/${remarque.path}`
                 )
               }
             >
@@ -49,7 +50,7 @@ const CpuAlert = ({ remarques, state }) => {
     console.log("file", file);
     if (remarque || file) {
       axios
-        .post("https://auth-ivbz.onrender.com/addRemarque", formData, {
+        .post(`${API_URL}/addRemarque`, formData, {
           headers: {
             "Content-Type": "multipart/form-data",
             Authorization: `Bearer ${localStorage.getItem("token")}`,

@@ -1,3 +1,4 @@
+import { API_URL } from "./config";
 /* eslint-disable react-hooks/exhaustive-deps */
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -36,13 +37,10 @@ function App() {
   const [socket, setSocket] = useState(null);
   useEffect(() => {
     if (isUserSignedIn) {
-      const user = JSON.parse(localStorage.getItem("user"));
-      const socket = io("https://auth-ivbz.onrender.com", {
+      // The server identifies the user from this JWT.
+      const socket = io(API_URL, {
         auth: {
           token: localStorage.getItem("token"),
-        },
-        extraHeaders: {
-          userId: user.id,
         },
       });
       setSocket(socket);

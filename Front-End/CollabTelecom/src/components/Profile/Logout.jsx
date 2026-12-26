@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import SocketContext from "../../context/SocketContext";
@@ -11,7 +12,7 @@ const Logout = ({ icon, text }) => {
   const handleSignOut = () => {
     const token = localStorage.getItem("token");
     axios
-      .patch("https://auth-ivbz.onrender.com/profile/disconnect", null, {
+      .patch(`${API_URL}/profile/disconnect`, null, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

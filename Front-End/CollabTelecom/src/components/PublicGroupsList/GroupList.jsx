@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import GroupElement from "./GroupElement";
@@ -10,7 +11,7 @@ const GroupList = ({ searchGroup }) => {
   useEffect(() => {
     setIsFetching(true);
     axios
-      .get("https://auth-ivbz.onrender.com/publicGroups", {
+      .get(`${API_URL}/publicGroups`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       })
       .then((res) => {

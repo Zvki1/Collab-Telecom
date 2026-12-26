@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import ChatList from "../components/MessagesList/ChatList";
 import ConnectedList from "../components/MessagesList/ConnectedList";
@@ -24,7 +25,7 @@ const MessagesList = () => {
   useEffect(() => {
     const token = localStorage.getItem("token");
     axios
-      .get("https://auth-ivbz.onrender.com/messages", {
+      .get(`${API_URL}/messages`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {

@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -57,7 +58,7 @@ const SignUp = () => {
   }, []);
 
   const fetchUsers = () => {
-    axios.get("https://auth-ivbz.onrender.com/register").then((res) => {
+    axios.get(`${API_URL}/register`).then((res) => {
       console.log(res.data);
     });
   };
@@ -66,7 +67,7 @@ const SignUp = () => {
     event.preventDefault();
     if (validateForm()) {
       axios
-        .post("https://auth-ivbz.onrender.com/register", {
+        .post(`${API_URL}/register`, {
           email,
           username,
           password,

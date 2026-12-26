@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 
 import { useEffect, useState } from "react";
@@ -22,7 +23,7 @@ const AssignContainer = ({ setshowPopUp, alert }) => {
     // console.log("i will send this to the back", employelist,alert,remarque);
     axios
       .post(
-        "https://auth-ivbz.onrender.com/tickets",
+        `${API_URL}/tickets`,
         {
           employelist,
           alert,

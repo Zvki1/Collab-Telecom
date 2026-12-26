@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +14,7 @@ const ConfirmDelete = ({ setShowModal }) => {
 
     axios
       .delete(
-        `https://auth-ivbz.onrender.com/publicGroup?groupName=${groupNameParam}`,
+        `${API_URL}/publicGroup?groupName=${groupNameParam}`,
         {
           headers: {
             authorization: `Bearer ${localStorage.getItem("token")}`,

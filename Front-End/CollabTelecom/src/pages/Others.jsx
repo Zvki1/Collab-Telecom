@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import Navbar from "../components/Navbar";
 import Header from "../components/Alertes/Header";
 import Switcher from "../components/Alertes/Switcher";
@@ -18,7 +19,7 @@ const Others = () => {
   useEffect(() => {
     setIsGetting(true);
     axios
-      .get("https://auth-ivbz.onrender.com/notifications", {
+      .get(`${API_URL}/notifications`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       })
       .then((res) => {
@@ -48,7 +49,7 @@ const Others = () => {
   const handleArchive = (id) => {
     axios
       .patch(
-        "https://auth-ivbz.onrender.com/notifications",
+        `${API_URL}/notifications`,
         { notificationId: id },
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },

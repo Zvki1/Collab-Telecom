@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import Alert from "./Alert";
@@ -9,7 +10,7 @@ const AlertsContainer = ({ setshowPopUp, showPopUp }) => {
 
   useEffect(() => {
     axios
-      .get("https://auth-ivbz.onrender.com/alertes", {
+      .get(`${API_URL}/alertes`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },

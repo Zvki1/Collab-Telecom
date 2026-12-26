@@ -1,3 +1,4 @@
+import { API_URL } from "../config";
 import { useState } from "react";
 import axios from "axios";
 import Header from "../components/AddFreind/Header";
@@ -19,7 +20,7 @@ const AddFreind = () => {
           console.log("Adding friend:", userId);
           const token = localStorage.getItem("token");
           await axios.patch(
-            `https://auth-ivbz.onrender.com/addFreind`,
+            `${API_URL}/addFreind`,
             { userId },
             { headers: { Authorization: `Bearer ${token}` } }
           );
@@ -59,7 +60,7 @@ const AddFreind = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        `https://auth-ivbz.onrender.com/addFreind?searchTerm=${term}`,
+        `${API_URL}/addFreind?searchTerm=${term}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setSearchResults(response.data.users);
