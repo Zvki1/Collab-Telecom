@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 // middleware/verifyToken.js
 
 const jwt = require('jsonwebtoken');
@@ -12,7 +13,7 @@ const verifyToken = (req, res, next) => {
     }
 
     // Vérifier et décoder le token
-    jwt.verify(token.split(' ')[1], 'Zvki1', (err, decoded) => {
+    jwt.verify(token.split(' ')[1], JWT_SECRET, (err, decoded) => {
         if (err) {
             return res.status(403).json({ error: 'Invalid token' });
         } else {

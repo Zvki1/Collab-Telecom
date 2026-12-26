@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 const Alert = require("../models/alerteSchema");
 const Ticket = require("../models/ticketShema");
 const Remarque = require("../models/remarqueSchema");
@@ -5,7 +6,7 @@ const jwt = require("jsonwebtoken");
 
 const getTickets = async (req, res) => {
     const token = req.headers.authorization.split(" ")[1];
-    const decoded = jwt.verify(token, "Zvki1");
+    const decoded = jwt.verify(token, JWT_SECRET);
     // if has a role of manager search in the tickets where he is the owner or the assignedTo
     // if has a role of employe search in the tickets where he is the assignedTo
     try {

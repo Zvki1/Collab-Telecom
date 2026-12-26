@@ -1,10 +1,11 @@
+const { JWT_SECRET } = require("../config");
 const Alert = require("../models/alerteSchema");
 const jwt = require("jsonwebtoken");
 
 const getAlerts = async (req, res) => {
     try {
         const token = req.headers.authorization.split(" ")[1];
-        const mainUser = jwt.verify(token, 'Zvki1');
+        const mainUser = jwt.verify(token, JWT_SECRET);
         const mainUserId = mainUser.userId;
         const alerts = await Alert.find({ managerResponsable: mainUserId });
         res.json({ alerts, message: "Alerts retrieved successfully"});

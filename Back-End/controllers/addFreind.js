@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 const privateGroupSchema = require("../models/privateGroupSchema");
 const User = require("../models/userSchema");
 const Notification = require("../models/notificationSchema");
@@ -7,7 +8,7 @@ const searchUser = async (req, res) => {
 try {
       const searchTerm = req.query.searchTerm;
       const token = req.headers.authorization.split(" ")[1];
-      const mainUser = jwt.verify(token,'Zvki1');
+      const mainUser = jwt.verify(token,JWT_SECRET);
       const mainUserId = mainUser.userId;
       console.log('mainUserId:',mainUserId);
       if (!searchTerm) {
@@ -38,7 +39,7 @@ const addUser = async (req, res) => {
    const { userId } = req.body;
    try {
       const token = req.headers.authorization.split(" ")[1];
-      const mainUser = jwt.verify(token,'Zvki1');
+      const mainUser = jwt.verify(token,JWT_SECRET);
       const mainUserId = mainUser.userId;
       const user = await User.findById(mainUserId);
       const friend = await User.findById(userId);

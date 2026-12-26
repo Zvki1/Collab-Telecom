@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 const Alert = require("../models/alerteSchema");
 const Ticket = require("../models/ticketShema");
 const Remarque = require("../models/remarqueSchema");
@@ -5,7 +6,7 @@ const jwt = require("jsonwebtoken");
 // create ticket
 const createTicket = async (req, res) => {
   const token = req.headers.authorization.split(" ")[1];
-  const decoded = jwt.verify(token, "Zvki1");
+  const decoded = jwt.verify(token, JWT_SECRET);
   console.log("decoded", decoded);
   const { employelist, alert, remarque } = req.body;
   console.log("employelist", employelist);

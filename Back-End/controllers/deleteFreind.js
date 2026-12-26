@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 // this is the controller for the  delete freind  , so it will delete the freind from the user's freinds list and also delete the private group that was created for the two users
 const jwt = require("jsonwebtoken");
 const User = require("../models/userSchema");
@@ -8,7 +9,7 @@ const deleteFreind = async (req, res) => {
     console.log('userId:',userId);
     try {
         const token = req.headers.authorization.split(" ")[1];
-        const mainUser = jwt.verify(token,'Zvki1');
+        const mainUser = jwt.verify(token,JWT_SECRET);
         const mainUserId = mainUser.userId;
         const friend = await User.findById(userId);
         if (!friend) {

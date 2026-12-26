@@ -1,10 +1,11 @@
+const { JWT_SECRET } = require("../config");
 const Group = require("../models/groupSchema");
 const User = require("../models/userSchema");
 const jwt = require("jsonwebtoken");
 
 const addGroupMembers = async (req, res) => {
     const token=req.headers.authorization.split(' ')[1];
-    const decoded = jwt.verify(token, 'Zvki1');
+    const decoded = jwt.verify(token, JWT_SECRET);
     try {
         const { groupName, newMembers } = req.body;
         const Groupsearched = await Group.findOne({ name: groupName });

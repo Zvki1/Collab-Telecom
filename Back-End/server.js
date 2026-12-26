@@ -1,3 +1,4 @@
+const { JWT_SECRET, MONGO_URI, PORT } = require("./config");
 const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
@@ -83,7 +84,7 @@ app.use("/notifications", verifyToken,notificationsRoutes )
 // get users by search term
 app.get("/searchUsers", verifyToken, async (req, res) => {
   const token = req.headers.authorization.split(" ")[1];
-  const decoded = jwt.verify(token, "Zvki1");
+  const decoded = jwt.verify(token, JWT_SECRET);
   try {
     console.log("user id ", decoded.userId);
     const users = await User.find({
@@ -135,7 +136,7 @@ const upload = multer({ storage: storage });
 
 app.post("/addRemarque", upload.single("file"), async (req, res) => {
   const token = req.headers.authorization.split(" ")[1];
-  const decoded = jwt.verify(token, "Zvki1");
+  const decoded = jwt.verify(token, JWT_SECRET);
   const senderId = decoded.userId;
   console.log("req file:", req.file);
   const { ticketId, remarque } = req.body;
@@ -195,11 +196,9 @@ app.get("/files/:file", async (req, res) => {
   }
 });
 //connect to mongodb
-const dbURI =
-  "mongodb://Zvki1:Nadz3EMn57cESWQ4@ac-b3mzl8n-shard-00-00.zkwoogj.mongodb.net:27017,ac-b3mzl8n-shard-00-01.zkwoogj.mongodb.net:27017,ac-b3mzl8n-shard-00-02.zkwoogj.mongodb.net:27017/?ssl=true&replicaSet=atlas-al2c0u-shard-0&authSource=admin&retryWrites=true&w=majority&appName=Cluster0";
 async function mongoseConnect() {
   try {
-    await mongoose.connect(dbURI);
+    await mongoose.connect(MONGO_URI);
     console.log("connected to database");
   } catch (error) {
     console.log(error);
@@ -218,9 +217,25 @@ const io = require("socket.io")(server, {
 
 // ----------------------------------- SOCKET SERVER -----------------------------------
 
+// Authenticate every socket with its JWT: the user's identity comes from the
+// verified token, never from anything else the client sends.
+io.use((socket, next) => {
+  const token = socket.handshake.auth && socket.handshake.auth.token;
+  if (!token) {
+    return next(new Error("unauthorized"));
+  }
+  try {
+    const { userId } = jwt.verify(token, JWT_SECRET);
+    socket.data.userId = String(userId);
+    next();
+  } catch (error) {
+    next(new Error("unauthorized"));
+  }
+});
+
 io.on("connection", (socket) => {
   // set the user online
-  User.updateOne({ _id: socket.handshake.headers.userid }, { isOnline: true })
+  User.updateOne({ _id: socket.data.userId }, { isOnline: true })
     .then(() => {
       console.log("User is online");
     })
@@ -230,12 +245,12 @@ io.on("connection", (socket) => {
   console.log("User connected with the socket server");
   // console.log('socket id:',socket.id);
   // console.log('socket token',socket.handshake.auth.token.substring(0,10));
-  // console.log('socket userId:',socket.handshake.headers.userid);
+  // console.log('socket userId:',socket.data.userId);
 
   // creatin a room for the user
-  socket.join(socket.handshake.headers.userid);
+  socket.join(socket.data.userId);
   // joing the global room
-  const userId = socket.handshake.headers.userid;
+  const userId = socket.data.userId;
   // search for the groups that the user is a member of
 
   Group.find({ members: userId })
@@ -266,7 +281,7 @@ io.on("connection", (socket) => {
       // saving the message but am not retreinving the messaages from this document
       const newMessage = new Message({
         content: msg,
-        sender: socket.handshake.headers.userid,
+        sender: socket.data.userId,
         recipient: receiverId,
         timestamp: new Date(),
       });
@@ -276,7 +291,7 @@ io.on("connection", (socket) => {
       // SEARCH FOR THE PRIVATE GROUP
 
       const privateGroup = await PrivateGroup.findOne({
-        members: { $all: [socket.handshake.headers.userid, receiverId] },
+        members: { $all: [socket.data.userId, receiverId] },
       }).populate("members", "username");
       //    saving the message in the private group
       if (!privateGroup) {
@@ -312,7 +327,7 @@ io.on("connection", (socket) => {
       // saving the message
       const newMessage = {
         content: msg,
-        sender: socket.handshake.headers.userid,
+        sender: socket.data.userId,
         timestamp: new Date(),
       };
       group.messages.push(newMessage);
@@ -332,6 +347,6 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(8000, () => {
-  console.log("Server is running on port 8000");
+server.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });

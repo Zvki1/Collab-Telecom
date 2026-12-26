@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 const User = require('../models/userSchema');
 const Group = require('../models/groupSchema');
 const jwt = require('jsonwebtoken');
@@ -5,7 +6,7 @@ const PrivateGroup = require('../models/privateGroupSchema');
 const getFreindsList = async (req,res)=>{
     try{
         const token = req.headers.authorization.split(' ')[1];
-        const decoded = jwt.verify(token,'Zvki1');
+        const decoded = jwt.verify(token,JWT_SECRET);
         //  this is how you can add a friend to the user
         // const updatedUser = await User.findByIdAndUpdate(decoded.userId, { $addToSet: { friends: '66042cd8048f94d0fe899aeb' } }, { new: true });
         const user = await User.findById(decoded.userId).populate('freinds');

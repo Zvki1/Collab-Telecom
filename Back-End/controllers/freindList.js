@@ -1,10 +1,11 @@
+const { JWT_SECRET } = require("../config");
 const User = require('../models/userSchema');
 const jwt = require('jsonwebtoken');
 
 const getFreindList = async (req,res)=>{
     try{
         const token = req.headers.authorization.split(' ')[1];
-        const decoded = jwt.verify(token,'Zvki1');
+        const decoded = jwt.verify(token,JWT_SECRET);
         const user = await User.findById(decoded.userId)
         .populate({
             path:'freinds',

@@ -1,3 +1,4 @@
+const { JWT_SECRET } = require("../config");
 const User = require('../models/userSchema');
 
 const bcrypt = require('bcrypt');
@@ -14,8 +15,7 @@ const loginUser = async (req,res)=>{
         if(!isMatch){
             return res.status(401).send({error:'Invalid  password'});
         }
-        const token = jwt.sign({userId:user._id,role:user.role},'Zvki1',{expiresIn:'100h'});
-        console.log(jwt.verify(token,'Zvki1'),"token");
+        const token = jwt.sign({userId:user._id,role:user.role},JWT_SECRET,{expiresIn:'100h'});
         res.json({message:'Login success',token,user:{username:user.username,email:user.email,id:user._id,role:user.role}});
     }catch (err){
         res.status(500).send({err:'Login failed'});

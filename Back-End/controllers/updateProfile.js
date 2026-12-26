@@ -1,10 +1,11 @@
+const { JWT_SECRET } = require("../config");
 const User = require('../models/userSchema');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const updateProfile = async (req,res)=>{
     const {username,password,email} = req.body;
     const token = req.headers.authorization.split(' ')[1];
-    const decoded = jwt.verify(token,'Zvki1');
+    const decoded = jwt.verify(token,JWT_SECRET);
     try{
         const hashedPassword = await bcrypt.hash(password,10);
         const user = await User.findById(decoded.userId).select('email id username');
